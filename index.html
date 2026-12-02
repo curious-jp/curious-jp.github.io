@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Koki Suzuki</title>
+  <meta name="description" content="Koki Suzuki (鈴木晃希) — Field robotics, Keio University. Projects, publications and news.">
+  <link rel="icon" href="https://github.com/curious-jp.png">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // 保存された言語 → ブラウザの言語 → 英語 の順に決める（描画前に実行してちらつきを防ぐ）
+    (function () {
+      var lang = null;
+      try { lang = localStorage.getItem('lang'); } catch (e) {}
+      if (lang !== 'en' && lang !== 'ja') {
+        lang = (navigator.language || '').toLowerCase().indexOf('ja') === 0 ? 'ja' : 'en';
+      }
+      document.documentElement.setAttribute('data-lang', lang);
+      document.documentElement.setAttribute('lang', lang);
+    })();
+  </script>
+</head>
+<body>
+  <div class="lang-switch" role="group" aria-label="Language">
+    <button type="button" data-set-lang="en">EN</button>
+    <button type="button" data-set-lang="ja">日本語</button>
+    <a class="y2k-link" href="y2k.html">Y2K</a>
+  </div>
+
+  <main class="container">
+
+    <!-- ===== プロフィール ===== -->
+    <header class="profile">
+      <!-- 好きな写真に変えるときは images/profile.jpg を置いて src を書き換えてください -->
+      <img class="avatar" src="https://github.com/curious-jp.png" alt="" width="132" height="132">
+      <div>
+        <h1>
+          <span class="en">Koki Suzuki</span>
+          <span class="ja">鈴木 晃希 <small>Koki Suzuki</small></span>
+        </h1>
+        <p class="position">
+          <span class="en">M.S. student (2nd year), <a href="https://www.srg.mech.keio.ac.jp/en/">Ishigami Lab</a>, Graduate School of Science and Technology, Keio University</span>
+          <span class="ja">慶應義塾大学大学院 理工学研究科 <a href="https://www.srg.mech.keio.ac.jp/">石上研究室</a> 修士2年</span>
+        </p>
+        <ul class="tags">
+          <li><span class="en">Field Robotics</span><span class="ja">フィールドロボティクス</span></li>
+          <li><span class="en">Legged Robots</span><span class="ja">脚型ロボット</span></li>
+          <li><span class="en">Reinforcement Learning</span><span class="ja">強化学習</span></li>
+        </ul>
+        <ul class="links">
+          <li><a href="mailto:curious@keio.jp">Email</a></li>
+          <li><a href="https://github.com/curious-jp">GitHub</a></li>
+          <li><a href="https://x.com/curious_robo">X</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- ===== 自己紹介 ===== -->
+    <section>
+      <h2><span class="en">About</span><span class="ja">自己紹介</span></h2>
+      <p class="en">
+        I'm a master's student at Keio University working on field robotics.
+        My current research is on learned locomotion for quadruped robots on rough terrain —
+        in particular, how a policy encodes and actually uses terrain information.
+        I also like building things outside of research; some of them are collected below.
+      </p>
+      <p class="ja">
+        慶應義塾大学の石上研究室で、フィールドロボットの研究をしています。
+        現在は、強化学習で獲得した四脚ロボットの不整地歩行方策を対象に、
+        方策が地形情報をどのように符号化し、どの程度利用しているのかを調べています。
+        研究以外にも、作ってみたものをこのページにまとめていきます。
+      </p>
+    </section>
+
+    <!-- ===== 作ったもの ===== -->
+    <section>
+      <h2><span class="en">Projects</span><span class="ja">作ったもの</span></h2>
+      <div class="projects">
+        <!--
+          作ったものを追加するときは、下の <article> をまるごとコピーして書き換えます。
+          画像は images/ フォルダに置いてください（横長 16:9 くらいがきれいに収まります）。
+
+        <article class="card">
+          <img src="images/project-name.jpg" alt="">
+          <div class="card-body">
+            <h3><span class="en">Project Name</span><span class="ja">プロジェクト名</span></h3>
+            <p class="en">One or two sentences about what it is.</p>
+            <p class="ja">どんなものかを1〜2文で。</p>
+            <div class="card-meta">2026 · Python / ROS 2</div>
+            <div class="card-links">
+              <a href="https://github.com/curious-jp/XXXX">GitHub</a>
+              <a href="https://www.youtube.com/watch?v=XXXX">Video</a>
+            </div>
+          </div>
+        </article>
+        -->
+        <p class="empty">
+          <span class="en">Coming soon.</span>
+          <span class="ja">準備中です。</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== 業績 ===== -->
+    <section>
+      <h2><span class="en">Publications</span><span class="ja">業績</span></h2>
+      <ol class="pubs" reversed>
+        <!-- 1本ごとに <li class="pub"> ... </li> をコピーして増やします -->
+        <li class="pub">
+          <div class="pub-title">
+            <span class="en">Feature Analysis of Quadruped Locomotion Policies and Evaluation of Observation Contributions</span>
+            <span class="ja">四脚ロボットの歩行方策の特徴量解析と歩行に対する観測情報の寄与評価</span>
+          </div>
+          <div class="pub-authors">
+            <span class="en"><b>Koki Suzuki</b>, Koki Tanaka, Genya Ishigami</span>
+            <span class="ja"><b>鈴木 晃希</b>, 田中 鴻輝, 石上 玄也</span>
+          </div>
+          <div class="pub-venue">
+            <span class="en"><i>SICE System Integration Division Annual Conference (SI2026)</i>, 2026. (in Japanese, to appear)</span>
+            <span class="ja"><i>計測自動制御学会 システムインテグレーション部門講演会 (SI2026)</i>, 2026.（発表予定）</span>
+          </div>
+          <!-- 公開されたら PDF を papers/ に置いて、下のコメントを外してください
+          <div class="pub-links">
+            <a href="papers/2026_SI2026_Suzuki.pdf">PDF</a>
+          </div>
+          -->
+        </li>
+      </ol>
+    </section>
+
+    <!-- ===== ニュース ===== -->
+    <section>
+      <h2><span class="en">News</span><span class="ja">ニュース</span></h2>
+      <ul class="news">
+        <li>
+          <time datetime="2026-12">2026.12</time>
+          <span class="en">Launched this website.</span>
+          <span class="ja">ホームページを公開しました。</span>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>© 2026 Koki Suzuki</p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var buttons = document.querySelectorAll('[data-set-lang]');
+      function apply(lang) {
+        root.setAttribute('data-lang', lang);
+        root.setAttribute('lang', lang);
+        buttons.forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === lang));
+        });
+        try { localStorage.setItem('lang', lang); } catch (e) {}
+      }
+      buttons.forEach(function (b) {
+        b.addEventListener('click', function () { apply(b.getAttribute('data-set-lang')); });
+      });
+      apply(root.getAttribute('data-lang'));
+    })();
+  </script>
+</body>
+</html>

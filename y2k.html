@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>☆Koki's HomePage☆</title>
+  <meta name="description" content="鈴木晃希のホームページ（Y2K版）">
+  <link rel="icon" href="https://github.com/curious-jp.png">
+  <style>
+    /* ===== 背景の連続パターン（SVGタイル） ===== */
+    :root {
+      /* 目次フレーム：紺地に星 */
+      --tile-nav: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Crect width='48' height='48' fill='%23000066'/%3E%3Cpath d='M12 4l2 6h6l-5 4 2 6-5-4-5 4 2-6-5-4h6z' fill='%23ffff66'/%3E%3Ccircle cx='38' cy='32' r='1.5' fill='%23ffffff'/%3E%3Ccircle cx='30' cy='44' r='1' fill='%2399ccff'/%3E%3Ccircle cx='42' cy='10' r='1' fill='%23ff99ff'/%3E%3C/svg%3E");
+      /* 本文フレーム：パステルの市松＋ハート */
+      --tile-main: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect width='40' height='40' fill='%23ffe6f7'/%3E%3Crect width='20' height='20' fill='%23e6f2ff'/%3E%3Crect x='20' y='20' width='20' height='20' fill='%23e6f2ff'/%3E%3Cpath d='M30 7c-1.5-2-5-1-4 2l4 4 4-4c1-3-2.5-4-4-2z' fill='%23ff99cc'/%3E%3Cpath d='M10 27c-1.5-2-5-1-4 2l4 4 4-4c1-3-2.5-4-4-2z' fill='%2399ccff'/%3E%3C/svg%3E");
+      --rainbow: linear-gradient(90deg, #ff0000, #ff9900, #ffff00, #00ff00, #00ccff, #6633ff, #ff00ff, #ff0000);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: "MS UI Gothic", "MS PGothic", "ＭＳ Ｐゴシック", Osaka, "Hiragino Sans", sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #000033;
+      background: #000066 var(--tile-nav);
+      overflow: hidden;
+      cursor: crosshair;
+    }
+    a { color: #0000ff; }
+    a:visited { color: #800080; }
+    a:hover { color: #ff0000; background: #ffff00; }
+
+    /* ===== フレーム風レイアウト：目次と本文がそれぞれ別にスクロール ===== */
+    .frameset {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      height: 100%;
+    }
+    .frame {
+      height: 100%;
+      overflow-y: auto;
+      border: 4px ridge #c0c0c0;
+    }
+    .frame::-webkit-scrollbar { width: 16px; }
+    .frame::-webkit-scrollbar-track { background: #c0c0c0; }
+    .frame::-webkit-scrollbar-thumb {
+      background: #c0c0c0;
+      border: 2px outset #ffffff;
+    }
+
+    /* ---- 左：目次フレーム ---- */
+    .nav {
+      background: #000066 var(--tile-nav);
+      color: #ffffff;
+      padding: 14px 10px 40px;
+      text-align: center;
+    }
+    .nav .logo {
+      font-family: "Comic Sans MS", "Chalkboard SE", cursive;
+      font-size: 22px;
+      font-weight: bold;
+      margin: 0 0 6px;
+    }
+    .nav .menu-title {
+      color: #00ff00;
+      font-weight: bold;
+      margin: 14px 0 6px;
+    }
+    .nav ul { list-style: none; padding: 0; margin: 0; }
+    .nav li { margin: 0 0 6px; }
+    .nav li a {
+      display: block;
+      padding: 4px 2px;
+      background: #c0c0c0;
+      color: #000000;
+      border: 3px outset #ffffff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .nav li a:hover {
+      background: #ffff00;
+      color: #ff0000;
+    }
+    .nav li a:active { border-style: inset; }
+    .nav li a::before { content: "▼ "; color: #ff00ff; }
+    .nav .small {
+      font-size: 11px;
+      color: #ffffff;
+      background: rgba(0, 0, 51, 0.85);
+      border: 1px dashed #9999ff;
+      padding: 4px;
+    }
+    .nav .menu-title { background: rgba(0, 0, 51, 0.85); }
+
+    /* ---- 右：本文フレーム ---- */
+    .main {
+      background: #ffe6f7 var(--tile-main);
+      padding: 0 0 40px;
+    }
+    .marquee-bar {
+      background: #000000;
+      color: #00ff00;
+      font-family: "Courier New", monospace;
+      font-weight: bold;
+      border-bottom: 3px double #ff00ff;
+      padding: 3px 0;
+    }
+    .page {
+      max-width: 640px;
+      margin: 16px auto 0;
+      padding: 0 12px;
+    }
+    .box {
+      background: #ffffff;
+      border: 3px double #ff66cc;
+      padding: 12px 16px;
+      margin: 0 0 18px;
+      scroll-margin-top: 12px;
+    }
+
+    /* ===== 虹色の文字 ===== */
+    .rainbow-text {
+      background: var(--rainbow);
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: slide 3s linear infinite;
+    }
+    @keyframes slide { to { background-position: -200% 0; } }
+
+    /* 1文字ずつ色を変えて、色相を回し続ける */
+    .rainbow-letters { animation: hue 2.5s linear infinite; }
+    @keyframes hue { to { filter: hue-rotate(360deg); } }
+
+    h1.welcome {
+      font-family: "Comic Sans MS", "Chalkboard SE", cursive;
+      font-size: 34px;
+      text-align: center;
+      margin: 8px 0 0;
+      text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.15);
+    }
+    .welcome-sub { text-align: center; margin: 0 0 6px; }
+
+    h2 {
+      font-size: 18px;
+      margin: 0 0 8px;
+      padding: 2px 6px;
+      color: #ffffff;
+      background: linear-gradient(90deg, #000080, #1084d0);
+      font-family: "Comic Sans MS", "MS UI Gothic", cursive;
+    }
+    h2::before { content: "★ "; color: #ffff00; }
+
+    hr.rainbow {
+      border: 0;
+      height: 6px;
+      background: var(--rainbow);
+      background-size: 200% 100%;
+      animation: slide 2s linear infinite;
+      margin: 18px 0;
+    }
+
+    .blink { animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { visibility: hidden; } }
+
+    .new {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: bold;
+      color: #ffffff;
+      background: #ff0000;
+      padding: 0 4px;
+      margin-left: 4px;
+      animation: blink 0.8s steps(1) infinite;
+    }
+
+    table.profile { border-collapse: collapse; width: 100%; }
+    table.profile th, table.profile td {
+      border: 2px inset #c0c0c0;
+      padding: 4px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.profile th {
+      background: #ccffff;
+      width: 6.5em;
+      white-space: nowrap;
+    }
+
+    /* 工事中の看板 */
+    .construction {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border: 4px solid transparent;
+      border-image: repeating-linear-gradient(45deg, #ffcc00 0 10px, #000000 10px 20px) 4;
+      background: #ffffcc;
+      font-weight: bold;
+    }
+    .construction .icon { font-size: 30px; animation: bounce 0.6s ease-in-out infinite alternate; }
+    @keyframes bounce { to { transform: translateY(-6px); } }
+
+    ul.pubs { padding-left: 1.4em; margin: 0; }
+    ul.pubs li { margin-bottom: 8px; list-style: "◆ "; }
+    .venue { color: #666666; font-size: 13px; }
+
+    ul.history { list-style: none; padding: 0; margin: 0; }
+    ul.history li::before { content: "■ "; color: #ff6600; }
+
+    /* アクセスカウンター */
+    .counter {
+      display: inline-block;
+      background: #000000;
+      color: #00ff00;
+      font-family: "Courier New", monospace;
+      font-size: 18px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      padding: 2px 6px;
+      border: 3px inset #808080;
+    }
+    .center { text-align: center; }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .badge {
+      font-family: Verdana, sans-serif;
+      font-size: 10px;
+      font-weight: bold;
+      padding: 2px 6px;
+      border: 2px outset #ffffff;
+      background: #c0c0c0;
+      color: #000000;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .badge.b2 { background: #000080; color: #ffff00; }
+    .badge.b3 { background: #008000; color: #ffffff; }
+
+    footer.copy {
+      text-align: center;
+      font-size: 12px;
+      color: #333366;
+      margin-top: 8px;
+    }
+
+    /* マウスについてくるキラキラ */
+    .sparkle {
+      position: fixed;
+      pointer-events: none;
+      font-size: 14px;
+      z-index: 50;
+      animation: sparkle 0.9s ease-out forwards;
+    }
+    @keyframes sparkle {
+      to { transform: translateY(24px) scale(0.4) rotate(180deg); opacity: 0; }
+    }
+
+    /* 通常版に戻るスイッチ（通常版と同じ位置） */
+    .lang-switch {
+      position: fixed;
+      top: 10px;
+      right: 22px;
+      display: flex;
+      z-index: 60;
+      font-family: "MS UI Gothic", sans-serif;
+    }
+    .lang-switch a, .lang-switch span {
+      font-size: 12px;
+      padding: 3px 10px;
+      background: #c0c0c0;
+      color: #000000;
+      border: 2px outset #ffffff;
+      text-decoration: none;
+    }
+    .lang-switch a:hover { background: #ffff00; color: #ff0000; }
+    .lang-switch span { border-style: inset; background: #ffffff; font-weight: bold; }
+
+    /* ---- スマホ：目次フレームを上に ---- */
+    @media (max-width: 600px) {
+      .frameset { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+      .frame { height: auto; }
+      .nav { padding: 8px 8px 10px; overflow-y: visible; }
+      .nav .logo { font-size: 18px; margin-top: 26px; }
+      .nav .hide-sp { display: none; }
+      .nav ul { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
+      .nav li { margin: 0; }
+      .nav li a { padding: 2px 6px; font-size: 12px; }
+      .main { min-height: 0; }
+      h1.welcome { font-size: 26px; }
+      .lang-switch { right: 8px; top: 6px; }
+    }
+
+    /* 動きを減らす設定のときはアニメーションを止める */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="lang-switch" aria-label="表示切り替え">
+    <a href="index.html" data-lang="en">EN</a>
+    <a href="index.html" data-lang="ja">日本語</a>
+    <span aria-current="page">Y2K</span>
+  </nav>
+
+  <div class="frameset">
+
+    <!-- ===== 左：目次フレーム ===== -->
+    <nav class="frame nav" aria-label="目次">
+      <p class="logo"><span class="rainbow-letters" data-rainbow>Koki's HP</span></p>
+      <p class="small hide-sp">～ロボットと私の部屋～</p>
+
+      <p class="menu-title hide-sp">＊＊ MENU ＊＊</p>
+      <ul>
+        <li><a href="#top">TOP</a></li>
+        <li><a href="#profile">プロフィール</a></li>
+        <li><a href="#research">研究のこと</a></li>
+        <li><a href="#works">作ったもの</a></li>
+        <li><a href="#papers">業績</a></li>
+        <li><a href="#links">リンク</a></li>
+        <li><a href="#history">更新履歴</a></li>
+      </ul>
+
+      <div class="hide-sp">
+        <p class="menu-title">＊＊ COUNTER ＊＊</p>
+        <p><span class="counter" id="counter">000001</span></p>
+        <p class="small">↑あなたがこのページに<br>来てくれた回数だよ</p>
+
+        <p class="menu-title">＊＊ MESSAGE ＊＊</p>
+        <p class="small">
+          リンクフリーです(^^)<br>
+          相互リンク募集中！<br>
+          無断転載禁止☆
+        </p>
+      </div>
+    </nav>
+
+    <!-- ===== 右：本文フレーム ===== -->
+    <main class="frame main" id="main">
+      <div class="marquee-bar">
+        <marquee scrollamount="6">☆★☆ ようこそ Koki's HomePage へ！！ ☆★☆ フィールドロボットの研究をしています ☆★☆ ゆっくりしていってね (^o^)/ ☆★☆ キリ番踏んだら報告してね！ ☆★☆</marquee>
+      </div>
+
+      <div class="page">
+        <section class="box" id="top">
+          <h1 class="welcome"><span class="rainbow-text">Welcome to My HomePage!!</span></h1>
+          <p class="welcome-sub"><span class="blink">♪</span> 鈴木晃希のホームページへようこそ <span class="blink">♪</span></p>
+          <p class="center">
+            <marquee behavior="alternate" scrollamount="4" width="80%">＼(^o^)／ 四脚ロボット 歩きます ＼(^o^)／</marquee>
+          </p>
+          <hr class="rainbow">
+          <p class="center">
+            このページは、通常版の
+            <a href="index.html">ホームページ</a>
+            を世紀末仕様にしたものです。<br>
+            右上のボタンでいつでも戻れます☆
+          </p>
+        </section>
+
+        <section class="box" id="profile">
+          <h2>プロフィール</h2>
+          <table class="profile">
+            <tr><th>なまえ</th><td>鈴木 晃希（Koki Suzuki）</td></tr>
+            <tr><th>しょぞく</th><td>慶應義塾大学大学院 理工学研究科<br><a href="https://www.srg.mech.keio.ac.jp/">石上研究室</a> M2</td></tr>
+            <tr><th>すきなもの</th><td>ロボット、ものづくり</td></tr>
+            <tr><th>研究分野</th><td>フィールドロボティクス／脚型ロボット／強化学習</td></tr>
+          </table>
+        </section>
+
+        <section class="box" id="research">
+          <h2>研究のこと</h2>
+          <p>
+            災害現場みたいなデコボコの地面でも歩ける<b>四脚ロボット</b>の研究をしています。<br>
+            強化学習で覚えた歩き方（方策）が、<span class="rainbow-text"><b>足もとの地形の情報をどれくらい使っているのか</b></span>を調べています！
+          </p>
+        </section>
+
+        <section class="box" id="works">
+          <h2>作ったもの</h2>
+          <div class="construction">
+            <span class="icon" aria-hidden="true">🚧</span>
+            <span>ただいま<span class="blink">工事中</span>です！<br>もうしばらくお待ちください m(_ _)m</span>
+          </div>
+        </section>
+
+        <section class="box" id="papers">
+          <h2>業績</h2>
+          <ul class="pubs">
+            <li>
+              <b>四脚ロボットの歩行方策の特徴量解析と歩行に対する観測情報の寄与評価</b><span class="new">NEW!</span><br>
+              <u>鈴木 晃希</u>, 田中 鴻輝, 石上 玄也<br>
+              <span class="venue">計測自動制御学会 システムインテグレーション部門講演会 (SI2026), 2026.（発表予定）</span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="box" id="links">
+          <h2>リンク</h2>
+          <ul class="history">
+            <li><a href="mailto:curious@keio.jp">メールはこちら</a>（お気軽にどうぞ！）</li>
+            <li><a href="https://x.com/curious_robo">X（旧Twitter）</a></li>
+            <li><a href="https://github.com/curious-jp">GitHub</a></li>
+            <li><a href="https://www.srg.mech.keio.ac.jp/">石上研究室</a></li>
+          </ul>
+        </section>
+
+        <section class="box" id="history">
+          <h2>更新履歴</h2>
+          <ul class="history">
+            <li>2026.12.02　ホームページ開設しました！<span class="new">NEW!</span></li>
+          </ul>
+        </section>
+
+        <hr class="rainbow">
+        <div class="badges" aria-hidden="true">
+          <span class="badge">Best viewed with 800×600</span>
+          <span class="badge b2">HTML 4.01 風</span>
+          <span class="badge b3">Since 2026</span>
+        </div>
+        <footer class="copy">
+          Copyright (C) 2026 Koki Suzuki All Rights Reserved.
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // EN / 日本語 を押したら、その言語で通常版に戻る
+      document.querySelectorAll('.lang-switch a[data-lang]').forEach(function (a) {
+        a.addEventListener('click', function () {
+          try { localStorage.setItem('lang', a.getAttribute('data-lang')); } catch (e) {}
+        });
+      });
+
+      // 1文字ずつ虹色にする
+      var colors = ['#ff0000', '#ff9900', '#ffff00', '#00ff00', '#00ccff', '#6633ff', '#ff00ff'];
+      document.querySelectorAll('[data-rainbow]').forEach(function (el) {
+        var text = el.textContent;
+        el.textContent = '';
+        Array.from(text).forEach(function (ch, i) {
+          var s = document.createElement('span');
+          s.textContent = ch;
+          s.style.color = colors[i % colors.length];
+          el.appendChild(s);
+        });
+      });
+
+      // アクセスカウンター（このブラウザで開いた回数）
+      var n = 1;
+      try {
+        n = (parseInt(localStorage.getItem('y2k-visits'), 10) || 0) + 1;
+        localStorage.setItem('y2k-visits', String(n));
+      } catch (e) {}
+      var counter = document.getElementById('counter');
+      if (counter) counter.textContent = String(n).padStart(6, '0');
+
+      // 動きを減らす設定なら流れる文字を止める
+      if (reduce) {
+        document.querySelectorAll('marquee').forEach(function (m) { if (m.stop) m.stop(); });
+        return;
+      }
+
+      // マウスについてくるキラキラ
+      var last = 0;
+      var stars = ['★', '☆', '✦', '✧'];
+      window.addEventListener('pointermove', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        var now = Date.now();
+        if (now - last < 45) return;
+        last = now;
+        var s = document.createElement('span');
+        s.className = 'sparkle';
+        s.textContent = stars[Math.floor(Math.random() * stars.length)];
+        s.style.left = (e.clientX + 6) + 'px';
+        s.style.top = (e.clientY + 6) + 'px';
+        s.style.color = colors[Math.floor(Math.random() * colors.length)];
+        document.body.appendChild(s);
+        setTimeout(function () { s.remove(); }, 900);
+      });
+    })();
+  </script>
+</body>
+</html>
